@@ -1,4 +1,4 @@
-# 📊 Fintech API & Interoperability SLA Monitor
+# 📊# 📊 Fintech API & Interoperability SLA Monitor
 
 Sistema end-to-end de observabilidad, auditoría de contratos JSON y control de cumplimiento de **Service Level Agreements (SLAs)** diseñado para ecosistemas financieros y de mercado de capitales (integración entre OMS, App Mobile, Backoffice y APIs externas).
 
@@ -45,3 +45,84 @@ flowchart LR
     WRK --> SLA
     SLA -->|"Métricas + Incidentes"| DB
     DB -->|"Pandas + SQL"| DASH
+```
+
+---
+
+## 📋 Reglas de SLA Monitoreadas
+
+| Servicio / Integración | Tipo | Método | Umbral SLA Latencia | Validaciones Aplicadas |
+| :--- | :--- | :--- | :---: | :--- |
+| **`OMS-Router`** | Simulado (Sandbox) | `GET` | `< 500 ms` | HTTP 200 + Contrato JSON (`active_orders`, `timestamp`) |
+| **`Mobile-BFF`** | Simulado (Sandbox) | `GET` | `< 600 ms` | HTTP 200 + Contrato JSON (`account_id`, `total_valuation`) |
+| **`Onboarding-Sync-Bridge`** | Simulado (Sandbox) | `POST` | `< 750 ms` | HTTP 200 + Contrato JSON (`platforms_synced`, `correlation_id`) |
+| **`DolarAPI-External`** | Producción (Real) | `GET` | `< 1500 ms` | HTTP 200 + Contrato JSON (`moneda`, `compra`, `venta`) |
+
+---
+
+## 🖥️ Características del Tablero Ejecutivo
+
+El dashboard interactivo en **Streamlit** expone:
+1. **Semáforo en tiempo real** del último estado de cada servicio (`OPERATIONAL`, `LATENCY WARN`, `SCHEMA ERROR`, `DOWN`).
+2. **KPIs Globales:** Uptime HTTP (%), Cumplimiento de SLA (%), Latencia Promedio, Latencia P95 y total de incidentes.
+3. **Curvas temporales de latencia y distribución de estados** interactivas con Plotly.
+4. **Bitácora de Alertas SLA** y explorador de registros crudos.
+
+---
+
+## 🚀 Guía de Ejecución Rápida (Quickstart)
+
+### 1. Clonar el repositorio e instalar dependencias
+```bash
+git clone [https://github.com/FranciscoLuisCarrillo/fintech-api-sla-monitor.git](https://github.com/FranciscoLuisCarrillo/fintech-api-sla-monitor.git)
+cd fintech-api-sla-monitor
+python -m venv venv
+
+# En Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+# En Linux / macOS:
+# source venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 2. Levantar los 3 componentes (en terminales separadas)
+
+* **Terminal 1 — Simulador de Ecosistema Fintech (FastAPI):**
+  ```bash
+  uvicorn mock_api.main:app --reload --port 8000
+  ```
+* **Terminal 2 — Worker de Monitoreo y Persistencia SQL:**
+  ```bash
+  python -m monitor.worker
+  ```
+* **Terminal 3 — Dashboard Ejecutivo (Streamlit):**
+  ```bash
+  streamlit run dashboard/app.py
+  ```
+
+---
+
+## 📁 Estructura del Proyecto
+
+```text
+fintech-api-sla-monitor/
+├── mock_api/
+│   └── main.py          # API FastAPI con simulación de latencia, fallos 503 y contratos rotos
+├── monitor/
+│   ├── __init__.py
+│   ├── db.py            # Modelo relacional SQLite (health_checks, sla_alerts) e índices
+│   └── worker.py        # Ejecutor periódico de health checks, validación de esquema y alertas
+├── dashboard/
+│   └── app.py           # Interfaz analítica en Streamlit + Pandas + Plotly
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## 👤 Autor
+
+**Francisco Luis Carrillo** — Technical Product Owner & Scrum Master  
+* Portafolio: [franciscocarrillo.vercel.app](https://franciscocarrillo.vercel.app/)
+* LinkedIn: [linkedin.com/in/franciscoluiscarrillo](https://www.linkedin.com/in/franciscoluiscarrillo)
