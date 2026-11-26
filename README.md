@@ -1,4 +1,4 @@
-# 📊# 📊 Fintech API & Interoperability SLA Monitor
+# 📊 Fintech API & Interoperability SLA Monitor
 
 Sistema end-to-end de observabilidad, auditoría de contratos JSON y control de cumplimiento de **Service Level Agreements (SLAs)** diseñado para ecosistemas financieros y de mercado de capitales (integración entre OMS, App Mobile, Backoffice y APIs externas).
 
@@ -62,6 +62,8 @@ flowchart LR
 
 ## 🖥️ Características del Tablero Ejecutivo
 
+![Dashboard Preview](docs/dashboard_preview.png)
+
 El dashboard interactivo en **Streamlit** expone:
 1. **Semáforo en tiempo real** del último estado de cada servicio (`OPERATIONAL`, `LATENCY WARN`, `SCHEMA ERROR`, `DOWN`).
 2. **KPIs Globales:** Uptime HTTP (%), Cumplimiento de SLA (%), Latencia Promedio, Latencia P95 y total de incidentes.
@@ -73,7 +75,6 @@ El dashboard interactivo en **Streamlit** expone:
 ## 🚀 Guía de Ejecución Rápida (Quickstart)
 
 ### 1. Clonar el repositorio e instalar dependencias
-```bash
 git clone [https://github.com/FranciscoLuisCarrillo/fintech-api-sla-monitor.git](https://github.com/FranciscoLuisCarrillo/fintech-api-sla-monitor.git)
 cd fintech-api-sla-monitor
 python -m venv venv
