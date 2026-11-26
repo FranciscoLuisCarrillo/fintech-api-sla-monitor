@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+httpx
+pydantic
+pandas
+streamlit
+plotly
