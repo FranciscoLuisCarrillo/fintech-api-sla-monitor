@@ -22,8 +22,9 @@ Este proyecto implementa una solución integral de **monitoreo preventivo y anal
 
 ## 🏗️ Arquitectura del Sistema
 
-```mermaid
-flowchart LR
+![Resumen Ejecutivo y Arquitectura](docs/architecture_infographic.png)
+
+```mermaidflowchart LR
     subgraph Sandbox ["1. Ecosistema Simulado & Externo"]
         OMS["OMS-Router\n(GET /orders-status)"]
         MOB["Mobile-BFF\n(GET /client-portfolio)"]
